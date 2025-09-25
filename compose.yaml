@@ -7,7 +7,7 @@ services:
     environment:
       POSTGRES_USER: ${HOMOLOG_DB_USERNAME}
       POSTGRES_PASSWORD: ${HOMOLOG_DB_PASSWORD}
-      POSTGRES_DB: ${APPLICATION_NAME}   # 👈 garante a criação do banco "cartify"
+      POSTGRES_DB: ${APPLICATION_NAME}
     ports:
       - "6000:5432"
 
