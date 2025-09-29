@@ -1,6 +1,7 @@
-package br.com.cartify.user;
+package br.com.cartify.user.entity;
 
 import br.com.cartify.auth.AuthProvider;
+import br.com.cartify.user.DTO.UserDTO;
 import jakarta.persistence.*;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
