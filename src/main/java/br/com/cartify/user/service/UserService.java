@@ -1,11 +1,10 @@
-package br.com.cartify.user;
+package br.com.cartify.user.service;
 
 import br.com.cartify.auth.AuthProvider;
 import br.com.cartify.exception.EmailAlreadyInUseRuntimeException;
-import br.com.cartify.user.entity.User;
-import br.com.cartify.user.entity.UserDTO;
-import br.com.cartify.user.entity.UserResponseDTO;
-import br.com.cartify.user.entity.UserRole;
+import br.com.cartify.user.DTO.UserDTO;
+import br.com.cartify.user.DTO.UserResponseDTO;
+import br.com.cartify.user.entity.*;
 import br.com.cartify.user.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;

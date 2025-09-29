@@ -1,7 +1,10 @@
-package br.com.cartify.user;
+package br.com.cartify.user.controller;
 
 import br.com.cartify.doc.UserDocs;
-import br.com.cartify.user.entities.UserDTO;
+import br.com.cartify.user.DTO.UserResponseDTO;
+import br.com.cartify.user.service.UserService;
+import br.com.cartify.user.entity.UserSpecification;
+import br.com.cartify.user.DTO.UserDTO;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;

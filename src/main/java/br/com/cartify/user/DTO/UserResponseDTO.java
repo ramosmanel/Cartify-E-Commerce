@@ -1,4 +1,6 @@
-package br.com.cartify.user.entity;
+package br.com.cartify.user.DTO;
+
+import br.com.cartify.user.entity.User;
 
 import java.util.UUID;
 

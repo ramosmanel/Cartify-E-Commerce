@@ -1,4 +1,4 @@
-package br.com.cartify.user.entity;
+package br.com.cartify.user.DTO;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
