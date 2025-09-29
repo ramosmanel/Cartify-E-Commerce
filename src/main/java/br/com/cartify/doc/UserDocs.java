@@ -2,8 +2,8 @@ package br.com.cartify.doc;
 
 
 import br.com.cartify.exception.ExceptionBody;
-import br.com.cartify.user.UserDTO;
-import br.com.cartify.user.UserResponseDTO;
+import br.com.cartify.user.DTO.UserDTO;
+import br.com.cartify.user.DTO.UserResponseDTO;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.ArraySchema;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -111,4 +111,69 @@ public interface UserDocs {
             )
     )
     ResponseEntity<UserResponseDTO> createUser(UserDTO userDTO);
+
+    @Operation(
+            summary = "Lista usuários",
+            description = """
+        Retorna apenas a lista de usuários já paginada/filtrada no backend.
+        Use os parâmetros de consulta para paginação e filtros.
+        """
+    )
+    @ApiResponses({
+            @ApiResponse(
+                    responseCode = "200",
+                    description = "Lista de usuários retornada com sucesso",
+                    content = @Content(
+                            mediaType = "application/json",
+                            array = @ArraySchema(schema = @Schema(implementation = UserResponseDTO.class)),
+                            examples = @ExampleObject(
+                                    name = "Exemplo de resposta (200)",
+                                    value = """
+                                [
+                                  {
+                                    "userId": "a5b35900-d21c-413f-b92c-3e436b37567c",
+                                    "fullName": "Marcos Emanuel Ramos de Lima",
+                                    "email": "emanuelramos@gmail.com",
+                                    "address": "Rua Souza Coelho 123",
+                                    "phoneNumber": "+55 (85) 98181-0983"
+                                  },
+                                  {
+                                    "userId": "b62437e0-fffd-4cfa-8411-168f03d272ee",
+                                    "fullName": "João Silva",
+                                    "email": "joao@email.com",
+                                    "address": "Rua A, 123 - Centro",
+                                    "phoneNumber": "+55 (85) 99999-8888"
+                                  }
+                                ]
+                                """
+                            )
+                    )
+            )
+    })
+    ResponseEntity<java.util.List<UserResponseDTO>> viewAll(
+            @io.swagger.v3.oas.annotations.Parameter(
+                    description = "Número da página (base 0)",
+                    example = "0"
+            ) int page,
+            @io.swagger.v3.oas.annotations.Parameter(
+                    description = "Tamanho da página",
+                    example = "25"
+            ) int size,
+            @io.swagger.v3.oas.annotations.Parameter(
+                    description = "Filtro por nome completo (contém, case-insensitive)",
+                    example = "João"
+            ) String fullName,
+            @io.swagger.v3.oas.annotations.Parameter(
+                    description = "Filtro por e-mail (contém)",
+                    example = "joao@email.com"
+            ) String email,
+            @io.swagger.v3.oas.annotations.Parameter(
+                    description = "Filtro por endereço (contém)",
+                    example = "Rua A"
+            ) String address,
+            @io.swagger.v3.oas.annotations.Parameter(
+                    description = "Filtro por telefone (contém)",
+                    example = "+55 (85)"
+            ) String phoneNumber
+    );
 }
