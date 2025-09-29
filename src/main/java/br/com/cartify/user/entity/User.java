@@ -1,4 +1,4 @@
-package br.com.cartify.user;
+package br.com.cartify.user.entities;
 
 import br.com.cartify.auth.AuthProvider;
 import jakarta.persistence.*;

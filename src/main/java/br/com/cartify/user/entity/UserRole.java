@@ -1,4 +1,4 @@
-package br.com.cartify.user;
+package br.com.cartify.user.entities;
 
 public enum UserRole {
     USER, ADMIN, SYSTEM
